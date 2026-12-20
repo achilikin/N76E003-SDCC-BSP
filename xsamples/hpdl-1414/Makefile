@@ -23,6 +23,7 @@ SRCS += $(BSPDIR)/tick.c
 SRCS += $(BSPDIR)/uart.c
 SRCS += $(BSPDIR)/event.c
 SRCS += $(BSPDIR)/terminal.c
+SRCS += $(BSPDIR)/pinterrupt.c
 
 SRCS += $(wildcard *.c)
 

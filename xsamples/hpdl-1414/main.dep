@@ -8,8 +8,10 @@
 
 ../../bsp/terminal.rel: ../../bsp/terminal.c ../../bsp/terminal.h
 
+../../bsp/pinterrupt.rel: ../../bsp/N76E003.h ../../bsp/pinterrupt.c ../../bsp/pinterrupt.h ../../bsp/irq.h
+
 cli.rel: main.h cli.c ../../bsp/terminal.h ../../bsp/uart.h
 
 main.rel: main.c main.h cli.c \
 	../../bsp/N76E003.h ../../bsp/irq.h ../../bsp/tick.h ../../bsp/uart.h \
-	../../bsp/event.h ../../bsp/terminal.h
+	../../bsp/event.h ../../bsp/terminal.h ../../bsp/pinterrupt.h

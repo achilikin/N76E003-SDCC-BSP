@@ -1,8 +1,6 @@
 #include <N76E003.h>
-#include <i2c.h>
 #include <uart.h>
 #include <tick.h>
-#include <mcp23017.h>
 #include <terminal.h>
 
 #include "main.h"
@@ -12,14 +10,12 @@
 /* list of supported commands */
 const __code char cmd_list[] =
 	"\n"
-	"reset\n"						/* sw reset */
-	"hpdl @ACCCC\n"					/* A - address '0' to '3', C - character to display */
+	"reset\n"				/* sw reset */
+	"hpdl @ACCCC\n"			/* A - address '0' to '3', C - character to display */
 	"hpdl $addr $char\n"
 	"hpdl test on|off\n";
 
 uint8_t test = 0;
-
-int8_t hpdl_write(uint8_t addr, uint8_t data);
 
 int8_t commander(__idata char *cmd)
 {
@@ -66,7 +62,7 @@ int8_t commander(__idata char *cmd)
 			else
 				goto EARG;
 			if (test) {
-				timer();
+				hpdl_test();
 				timer_reset();
 			} else {
 				for (i = 0; i < 4; i++)
@@ -84,8 +80,7 @@ int8_t commander(__idata char *cmd)
 			addr -= '0';
 			arg++;
 			for (i = 0; (addr < 4) && (i < 4); i++) {
-				if (hpdl_write(addr ^ 0x03, arg[i]))
-					return CLI_ENODEV;
+				hpdl_write(addr ^ 0x03, arg[i]);
 				addr++;
 			}
 			goto EOK;
@@ -100,8 +95,7 @@ int8_t commander(__idata char *cmd)
 		/* only printable characters are allowed */
 		if (val > 0x5F)
 			goto EARG;
-		if (hpdl_write(addr, val))
-			return CLI_ENODEV;
+		hpdl_write(addr, val);
 		goto EOK;
 	}
 
@@ -112,23 +106,18 @@ EOK:
 	return CLI_EOK;
 }
 
-int8_t hpdl_write(uint8_t addr, uint8_t data)
-{
-	addr = data;
-	return -1;
-}
-
 const static uint8_t tval[3] = { 'O', '*', '.' };
 
-void timer(void)
+uint8_t hpdl_test(void)
 {
-	if (test == 0)
-		return;
+	if (test) {
+		for (uint8_t i = 0; i < 4; i++)
+			hpdl_write(i ^ 0x03, tval[test - 1]);
 
-	for (uint8_t i = 0; i < 4; i++)
-		hpdl_write(i ^ 0x03, tval[test - 1]);
+		test += 1;
+		if (test > 3)
+			test = 1;
+	}
 
-	test += 1;
-	if (test > 3)
-		test = 1;
+	return test;
 }
