@@ -195,9 +195,9 @@ This one was used for the pwm-low-power example:
       (BLINK) ---|10 P1.5       P1.4 11|---
                  +---------------------+
                          | | | |
-						 T R V G
-						 X X D N
-						 0 0 D D
+                         T R V G
+                         X X D N
+                         0 0 D D
 ```
 Note that this board does not have P1.6 (DAT [ICP]) exposed on the side pins.
 
