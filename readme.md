@@ -50,6 +50,7 @@ Repository structure:
 │   ├── bsp-spi: test different SPI configuration options
 │   ├── bsp-template: template project for the BSP
 │   ├── bsp-test: testing environment for bsp/lib
+│   ├── hpdl-1414: HPDL-1414 Alphanumeric display example directly attached
 │   ├── hpdl-1414-I2C: HPDL-1414 Alphanumeric display example using MCP23017 I/O expander
 │   ├── pwm-low-power: PWM to drive LED depending on Li-ion battery voltage,
 │   │                  power-down mode example
