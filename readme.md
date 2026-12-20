@@ -178,26 +178,26 @@ This one was used for the pwm-low-power example:
 <img src="./img/schematics-small-board.svg"/>
 
 ```
-                         G V R T
-                         N D X X
-                         D D 0 0
-                         | | | |
-                 +---------------------+
-              ---|11 P1.4       P1.5 11|--- (BLINK)
-              ---|12 P1.3        VDD 10|--- VDD
-              ---|13 P1.2        VIN 9 |--- VIN
-              ---|14 P1.1        GND 8 |--- GND
-              ---|15 P1.0       P1.7 7 |---
-              ---|16 P0.0       P3.0 5 |---
-              ---|17 P0.1       P2.0 2 |--- RST [ICP]
-    [ICP] CLK ---|18 P0.2       P0.7 3 |--- UART0 RX
-              ---|19 P0.3       P0.6 2 |--- UART0 TX
-              ---|20 P0.4       P0.5 1 |---
-                 +---------------------+
-                        | | | | |
-                        G R C D V
-                        N S L A D
+                        V D C R G
+                        D A L S N
                         D T K T D
+                        | | | | |
+                 +---------------------+
+              ---| 1 P0.5       P0.4 20|---
+     UART0 TX ---| 2 P0.6       P0.3 19|---
+     UART0 RX ---| 3 P0.7       P0.2 18|--- [ICP] CLK
+    RST [ICP] ---| 4 P2.0       P0.1 17|---
+              ---| 5 P3.0       P0.0 16|---
+              ---| 6 P1.7       P1.0 15|---
+          GND ---| 7 GND        P1.1 14|---
+ DC 7-15V VIN ---| 8 VIN        P1.2 13|---
+    DC 5V VDD ---| 9 VDD        P1.3 12|---
+      (BLINK) ---|10 P1.5       P1.4 11|---
+                 +---------------------+
+                         | | | |
+						 T R V G
+						 X X D N
+						 0 0 D D
 ```
 Note that this board does not have P1.6 (DAT [ICP]) exposed on the side pins.
 
