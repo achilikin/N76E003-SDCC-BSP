@@ -70,11 +70,8 @@ void main(void)
 	 * as NuLink resets the chip multiple time
 	 */
 	delay(500);
-	/* MCP23017 works fine with up to 1MHz */
-	i2c_init(I2C_CLOCK_1MHZ, 5, false);
 
 	cli_init(commander);
-	cli_exec("i2c wr x20 0 0 0"); /* set MCP23017 pins to output */
 	cli_exec("help\n"); /* '\n' will put promt sign '>' */
 	event_flush(); /* clear any events */
 	tick = 0;

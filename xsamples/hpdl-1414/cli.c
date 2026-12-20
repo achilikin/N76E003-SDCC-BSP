@@ -7,16 +7,12 @@
 
 #include "main.h"
 
-#define APP_VERSION "2105.01"
+#define APP_VERSION "2612.01"
 
 /* list of supported commands */
 const __code char cmd_list[] =
 	"\n"
 	"reset\n"						/* sw reset */
-	"i2c scan\n"					/* scan I2C bus for valid addresses */
-	"i2c speed 100|400|800|1000\n" 	/* I2C clock speed in kHz */
-	"i2c wr $dev $val [$val ...]\n" /* write data */
-	"i2c read $dev $addr [$len]\n"	/* read data with re-start */
 	"hpdl @ACCCC\n"					/* A - address '0' to '3', C - character to display */
 	"hpdl $addr $char\n"
 	"hpdl test on|off\n";
@@ -27,7 +23,7 @@ int8_t hpdl_write(uint8_t addr, uint8_t data);
 
 int8_t commander(__idata char *cmd)
 {
-	uint8_t i, reg, n;
+	uint8_t i;
 	__idata char *arg = get_arg(cmd);
 
 	if (str_is(cmd, "help")) {
@@ -58,73 +54,6 @@ int8_t commander(__idata char *cmd)
 		uart_putsc("\nresetting...\n");
 		while (!uart_tx_empty());
 		sw_reset();
-	}
-
-	if (str_is(cmd, "i2c")) {
-		if (str_is(arg, "speed")) {
-			arg = get_arg(arg);
-			uint16_t clock = argtou(arg, &arg);
-			if (clock == 100)
-				i2c_init(I2C_CLOCK_100K, 5, false);
-			else if (clock == 400)
-				i2c_init(I2C_CLOCK_400K, 5, false);
-			else if (clock == 800)
-				i2c_init(I2C_CLOCK_800K, 5, false);
-			else if (clock == 1000)
-				i2c_init(I2C_CLOCK_1MHZ, 5, false);
-			else
-				goto EARG;
-			goto EOK;
-		}
-		if (str_is(arg, "scan")) {
-			for (i = 0x08; i < 0x7F; i++) {
-				if (i2c_start(i << 1) == I2C_EOK) {
-					uart_putsc("Found device: 0x");
-					uart_puth(i);
-					uart_putsc(" (0x");
-					uart_puth(i << 1);
-					uart_putsc(")");
-					uart_putln();
-				}
-				i2c_stop();
-			}
-			goto EOK;
-		}
-		if (str_is(arg, "wr")) { /* write data */
-			arg = get_arg(arg);
-			i = argtou(arg, &arg);
-			if (i2c_start(i << 1) == I2C_EOK) {
-				while (*arg != '\0')
-					i2c_write(argtou(arg, &arg));
-			}
-			i2c_stop();
-			goto EOK;
-		}
-		if (str_is(arg, "read")) { /* read byte */
-			arg = get_arg(arg);
-			i = argtou(arg, &arg);
-			if (*arg == '\0')
-				goto EARG;
-			reg = argtou(arg, &arg);
-			n = argtou(arg, &arg);
-			if (n == 0)
-				n = 1;
-			if (i2c_start(i << 1) == I2C_EOK) {
-				i2c_write(reg);
-				if (i2c_start((i << 1) | I2C_READ) == I2C_EOK) {
-					while (n) {
-						i = i2c_read(n > 1);
-						uart_putsc(" x");
-						uart_puth(i);
-						n--;
-					}
-				}
-			}
-			i2c_stop();
-			uart_putln();
-			goto EOK;
-		}
-		goto EARG;
 	}
 
 	if (str_is(cmd, "hpdl")) {
@@ -185,23 +114,7 @@ EOK:
 
 int8_t hpdl_write(uint8_t addr, uint8_t data)
 {
-	if (i2c_start(I2C_MCP23017 | I2C_WRITE) == I2C_EOK) {
-		i2c_write(MCPB0_GPIOA);
-		i2c_write(data);		/* write data bus first */
-		i2c_write(0xFC | addr); /* write address */
-		i2c_stop();
-		/* now toggle WR bit */
-		i2c_start(I2C_MCP23017 | I2C_WRITE);
-		i2c_write(MCPB0_GPIOB);
-		i2c_write(0xF8 | addr); /* write address */
-		i2c_stop();
-		i2c_start(I2C_MCP23017 | I2C_WRITE);
-		i2c_write(MCPB0_GPIOB);
-		i2c_write(0xFC | addr); /* write address */
-		i2c_stop();
-		return 0;
-	}
-	i2c_stop();
+	addr = data;
 	return -1;
 }
 

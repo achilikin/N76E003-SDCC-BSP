@@ -1,7 +1,5 @@
 ../../bsp/N76E003.rel: ../../bsp/N76E003.c ../../bsp/N76E003.h
 
-../../bsp/i2c.rel: ../../bsp/N76E003.h ../../bsp/i2c.c ../../bsp/i2c.h
-
 ../../bsp/tick.rel: ../../bsp/N76E003.h ../../bsp/tick.c ../../bsp/tick.h ../../bsp/irq.h
 
 ../../bsp/uart.rel: ../../bsp/N76E003.h ../../bsp/uart.c ../../bsp/uart.h ../../bsp/irq.h ../../bsp/event.h

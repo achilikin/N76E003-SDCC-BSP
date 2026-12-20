@@ -12,14 +12,13 @@ USE_UART  = 0
 HIRC_TRIM = 19
 
 ## pin to set time markers
-MARK_PIN  = P10
+MARK_PIN  = P17
 
 BSPROOT = ../..
 BSPDIR  = $(BSPROOT)/bsp
 LIBDIR  = $(BSPROOT)/lib
 
 SRCS  = $(BSPDIR)/N76E003.c
-SRCS += $(BSPDIR)/i2c.c
 SRCS += $(BSPDIR)/tick.c
 SRCS += $(BSPDIR)/uart.c
 SRCS += $(BSPDIR)/event.c
