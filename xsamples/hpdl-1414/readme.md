@@ -12,11 +12,12 @@ Small Nuvoton N76E003 development board is used for the test app:
 
 <img src="../../img/n76e003-small.jpg" width="400px"/><img src="../../img/schematics-small-board.svg" width="440px"/>
 
-This example counts pulses on P3.0 and dispays counts per minute on the single HPDL display directly conned to Nuvoton I/O.
+This example counts pulses on P3.0 (triggered by the falling edge) and dispays counts per minute on the single HPDL display directly conned to Nuvoton I/O.
 
 Example limitations:
 * No more than 255 pulses per second
-* No mode than 9999 pulses per minute
+* No more than 15300 pulses per minute (255 *60)
+* No more than 9999 pulses per minute will be displayed (4 digits: limitation of the HPDL-1414)
 
 # Wiring diagram:
 ```
@@ -40,6 +41,15 @@ Example limitations:
 						 T R V G
 						 X X D N
 						 0 0 D D
+
+                 +---------------------+
+           D5 ---| 1       +-+       12|--- D6
+           D4 ---| 2       |3|       11|--- D3
+          /WR ---| 3       |2|       10|--- D2
+           A1 ---| 4       |1|        9|--- D1
+           A0 ---| 5       |0|        8|--- D0
+          VCC ---| 6       +-+        7|--- GND
+                 +---------------------+
 ```
 
 # Supported commands:
@@ -66,10 +76,10 @@ Note: left-to-right addressing is used in this example, so the leftmost position
    Name              Start    End  Size   Max Spare
    ---------------- ------ ------ ----- ----- -----------
    REG BANKS        0x0000 0x000F     2     4     2
-   IDATA            0x0000 0x0090   145   256   111
+   IDATA            0x0000 0x0091   146   256   110
    OVERLAYS                           2
-   STACK            0x0091 0x00FF   111   248   111
+   STACK            0x0092 0x00FF   110   248   110
    EXTERNAL RAM     0x0001 0x00c7   199   768   569 74.1% free
-   ROM/EPROM/FLASH  0x0000 0x0ff3  4084 18432 14348 77.8% free
+   ROM/EPROM/FLASH  0x0000 0x103e  4159 18432 14273 77.4% free
 ```
 
