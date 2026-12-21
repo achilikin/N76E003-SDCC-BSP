@@ -7,7 +7,7 @@
 #include "main.h"
 
 /*
- * N76E0003 dev board pinout:
+ *                N76E0003 dev board pinout:
  *						 V D C R G
  *						 D A L S N
  *						 D T K T D
@@ -29,29 +29,43 @@
  *						   X X D N
  *						   0 0 D D
  *
+ *
+ *                   HPDL-1414 pinout:
+ *                +---------------------+
+ * 	        D5 ---| 1       +-+       12|--- D6
+ * 		    D4 ---| 2       |3|       11|--- D3
+ *		   /WR ---| 3       |2|       10|--- D2
+ *		    A1 ---| 4       |1|        9|--- D1
+ *		    A0 ---| 5       |0|        8|--- D0
+ *		   VCC ---| 6       +-+        7|--- GND
+ *			 	 +---------------------+
+ *
  *  HPDL-1414 to board wiring:
- *  +------+-----+
+ *  +------+-------+
  * 	| HPDL | Board |
- *  +------+-----+
- *  | D0   | P0.4 |
- *  | D1   | P0.3 |
- *  | D2   | P0.1 |
- *  | D3   | P0.0 |
- *  | D4   | P1.0 |
- *  | D5   | P1.1 |
- *  | D6   | P1.2 |
- *  | A0   | P1.3 |
- *  | A1   | P1.4 |
- *  | WR   | P1.5 |
- *  +------+-----+
+ *  +------+-------+
+ *  | D0   | P0.4  |
+ *  | D1   | P0.3  |
+ *  | D2   | P0.1  |
+ *  | D3   | P0.0  |
+ *  | D4   | P1.0  |
+ *  | D5   | P1.1  |
+ *  | D6   | P1.2  |
+ *  | A0   | P1.3  |
+ *  | A1   | P1.4  |
+ *  | WR   | P1.5  |
+ *  +------+-------+
  */
 
-uint8_t tick;
 
-uint8_t isec; /* index for cps array */
-uint8_t cps[60]; /* counts per second, updated every second */
+uint8_t  tick;
+
+uint8_t  isec; /* index for cps array */
+uint8_t  cps[60]; /* counts per second, updated every second */
 uint16_t cpm; /* counts per minute, updated every second */
 
+/* configuration bits, CPM output enabled by default */
+uint8_t  cfg = CFG_CPM_EN;
 
 void main(void)
 {
@@ -75,9 +89,10 @@ void main(void)
 
 	/**
 	 * generate EVT_TIMER every 250 msec, 4 times per second
-	 * 253 instead of 250 is used because we are running at 16.6MHz
+	 * manually confirmed init value 236 is used instead of 250:
+	 * we are running at 16.6MHz plus a few nsec for the interrupt latency
 	 */
-	tick_init(253);
+	tick_init(236);
 	EA = 1; /* enable all interrupts to start tick timer */
 
 	/**
@@ -111,7 +126,7 @@ void main(void)
 			}
 
 			if (evt.type == EVT_TICK) {
-//				MARK; /* pulse MARK_PIN to measure tick cycle */
+				MARK; /* pulse MARK_PIN to measure tick cycle */
 				tick++;
 				/* we have 4 tick events per second, so count to 4 before calling our timer handler */
 				if (tick >= 4) {
@@ -129,31 +144,29 @@ void main(void)
 	}
 }
 
-void timer_reset(void)
-{
-	tick = 0;
-}
-
 void timer(void)
 {
-	if (hpdl_test()) {
-		cpm = 0;
+	if (cfg & CFG_CPM_EN) {
+		uart_putn(cpm);
+		uart_putc('\n');
+	}
+
+	if (cfg & CFG_HPDL_TEST_EN) {
+		hpdl_test();
 		return;
 	}
 
-	uart_putn(cpm);
-	uart_putc('\n');
 	uint16_t display_cpm = cpm;
 	if (display_cpm > 9999) /* prevent overflow */
 		display_cpm = 9999;
 
 	uint8_t data = display_cpm % 10;
-	hpdl_write(3, data + '0');
+	hpdl_write(0, data + '0');
 
-	for (uint8_t i = 2; i > 0; i--) {
+	for (uint8_t i = 1; i < 4; i++) {
 		display_cpm /= 10;
 		data = display_cpm % 10;
-		hpdl_write(i, data ? data + '0' : ' ');
+		hpdl_write(i, display_cpm ? data + '0' : ' ');
 	}
 }
 
@@ -170,6 +183,7 @@ void hpdl_write(uint8_t addr, uint8_t data)
 	HPDL_D5 = (data >> 5) & 0x01;
 	HPDL_D6 = (data >> 6) & 0x01;
 
+	/* HPDL_WR flip ~260ns, no extra delay needed */
 	HPDL_WR = 0;
 	HPDL_WR = 1;
 
@@ -178,8 +192,7 @@ void hpdl_write(uint8_t addr, uint8_t data)
 
 void pin_interrupt_handler(void) INTERRUPT(IRQ_PIN, IRQ_PIN_REG_BANK)
 {
-	MARK_PIN = 1; /* pulse MARK_PIN to measure pulse width */
+	/* ~6 us measured by wrapping by MARK_ON/MARK_OFF */
 	event_put(EVT_PULSE, 0);
 	PIF = 0;
-	MARK_PIN = 0;
 }
