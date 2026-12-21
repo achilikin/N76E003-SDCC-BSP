@@ -59,13 +59,15 @@ Example limitations:
 VER: 2612.01 (4451 bytes)
 CMD:
     reset
-	cpm  on|off
+    cpm  on|off
     hpdl @ACCCC
     hpdl $addr $char
     hpdl test on|off
 ```
 ## cpm
-Turns CPU output to the serial port ON/OFF. ON by default.
+Turns CPU output to the serial port ON/OFF.
+
+Output id ON by default.
 
 ## hpdl
 Note: left-to-right addressing is used in this example, so the leftmost position is 0 and the rightmost is 3.
