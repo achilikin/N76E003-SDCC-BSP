@@ -39,9 +39,9 @@ Example limitations:
       HPDL WR ---|10 P1.5       P1.4 11|--- HPDL A1
                  +---------------------+
                          | | | |
-						 T R V G
-						 X X D N
-						 0 0 D D
+                         T R V G
+                         X X D N
+                         0 0 D D
 
                  +---------------------+
            D5 ---| 1       +-+       12|--- D6
