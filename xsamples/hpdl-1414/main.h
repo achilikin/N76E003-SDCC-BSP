@@ -7,8 +7,12 @@
 #ifdef MARK_PIN
 /** set pin to high and back to trace a time marker on oscilloscope */
 #define MARK do{MARK_PIN=1;MARK_PIN=0;}while(0)
+#define MARK_ON do{MARK_PIN=1;}while(0)
+#define MARK_OFF do{MARK_PIN=0;}while(0)
 #else
 #define MARK
+#define MARK_ON
+#define MARK_OFF
 #endif
 
 /** pin interrupt configuration for pulse detection: P3.0 */
@@ -30,12 +34,19 @@
 
 #define HPDL_WR	P15
 
-int8_t commander(__idata char* cmd); /** cli handler */
+extern uint8_t cfg; /** configuration bits */
+
+#define CFG_CPM_EN 		 0x01 /** enable UART CPM output */
+#define CFG_HPDL_TEST_EN 0x02 /** enable HPDL-1414 display test */
+
+extern uint8_t tick; /** tick counter, incremented every 250 msec */
+# define timer_reset() do{tick=0;}while(0) /** reset tick counter */
 
 void timer(void); /** timer handler called every second if enabled */
-void timer_reset(void); /** restart timer counter */
 
-uint8_t hpdl_test(void); /** test HPDL-1414 display */
+void hpdl_test(void); /** test HPDL-1414 display */
 void hpdl_write(uint8_t addr, uint8_t data); /** write character to HPDL-1414 display */
+
+int8_t commander(__idata char* cmd); /** cli handler */
 
 #endif
