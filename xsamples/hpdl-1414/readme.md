@@ -4,6 +4,7 @@
 - [Nuvoton N76E003 development board](#nuvoton-n76e003-development-board)
 - [Wiring diagram:](#wiring-diagram)
 - [Supported commands:](#supported-commands)
+	- [cpm](#cpm)
 	- [hpdl](#hpdl)
 - [Used code and data](#used-code-and-data)
 
@@ -58,10 +59,14 @@ Example limitations:
 VER: 2612.01 (4451 bytes)
 CMD:
     reset
+	cpm  on|off
     hpdl @ACCCC
     hpdl $addr $char
     hpdl test on|off
 ```
+## cpm
+Turns CPU output to the serial port ON/OFF. ON by default.
+
 ## hpdl
 Note: left-to-right addressing is used in this example, so the leftmost position is 0 and the rightmost is 3.
 
@@ -80,6 +85,6 @@ Note: left-to-right addressing is used in this example, so the leftmost position
    OVERLAYS                           2
    STACK            0x0092 0x00FF   110   248   110
    EXTERNAL RAM     0x0001 0x00c7   199   768   569 74.1% free
-   ROM/EPROM/FLASH  0x0000 0x103e  4159 18432 14273 77.4% free
+   ROM/EPROM/FLASH  0x0000 0x103a  4155 18432 14277 77.5% free
 ```
 

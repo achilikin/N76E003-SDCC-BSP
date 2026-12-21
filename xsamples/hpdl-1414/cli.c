@@ -10,9 +10,9 @@
 /* list of supported commands */
 const __code char cmd_list[] =
 	"\n"
-	"reset\n"			/* sw reset */
-	"cpm test on|off\n"	/* UART CPM output on|off */
-	"hpdl @ACCCC\n"		/* A - address '0' to '3', C - character to display */
+	"reset\n"		/* sw reset */
+	"cpm  on|off\n"	/* UART CPM output on|off */
+	"hpdl @ACCCC\n"	/* A - address '0' to '3', C - character to display */
 	"hpdl $addr $char\n"
 	"hpdl test on|off\n";
 
