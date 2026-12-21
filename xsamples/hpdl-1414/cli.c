@@ -10,12 +10,11 @@
 /* list of supported commands */
 const __code char cmd_list[] =
 	"\n"
-	"reset\n"				/* sw reset */
-	"hpdl @ACCCC\n"			/* A - address '0' to '3', C - character to display */
+	"reset\n"			/* sw reset */
+	"cpm test on|off\n"	/* UART CPM output on|off */
+	"hpdl @ACCCC\n"		/* A - address '0' to '3', C - character to display */
 	"hpdl $addr $char\n"
 	"hpdl test on|off\n";
-
-uint8_t test = 0;
 
 int8_t commander(__idata char *cmd)
 {
@@ -56,12 +55,12 @@ int8_t commander(__idata char *cmd)
 		if (str_is(arg, "test")) {
 			arg = get_arg(arg);
 			if (str_is(arg, "on"))
-				test = 1;
+				cfg |= CFG_HPDL_TEST_EN;
 			else if (str_is(arg, "off"))
-				test = 0;
+				cfg &= ~CFG_HPDL_TEST_EN;
 			else
 				goto EARG;
-			if (test) {
+			if (cfg & CFG_HPDL_TEST_EN) {
 				hpdl_test();
 				timer_reset();
 			} else {
@@ -99,6 +98,15 @@ int8_t commander(__idata char *cmd)
 		goto EOK;
 	}
 
+	if (str_is(cmd, "cpm")) {
+		if (str_is(arg, "on"))
+			cfg |= CFG_CPM_EN;
+		else if (str_is(arg, "off"))
+			cfg &= ~CFG_CPM_EN;
+		else
+			goto EARG;
+	}
+
 	return CLI_ENOTSUP;
 EARG:
 	return CLI_EARG;
@@ -106,18 +114,15 @@ EOK:
 	return CLI_EOK;
 }
 
+static uint8_t test = 0;
 const static uint8_t tval[3] = { 'O', '*', '.' };
 
-uint8_t hpdl_test(void)
+void hpdl_test(void)
 {
-	if (test) {
-		for (uint8_t i = 0; i < 4; i++)
-			hpdl_write(i ^ 0x03, tval[test - 1]);
+	for (uint8_t i = 0; i < 4; i++)
+		hpdl_write(i ^ 0x03, tval[test]);
 
-		test += 1;
-		if (test > 3)
-			test = 1;
-	}
-
-	return test;
+	test += 1;
+	if (test > 2)
+		test = 0;
 }
