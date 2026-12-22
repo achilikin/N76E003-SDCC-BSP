@@ -57,7 +57,7 @@ int8_t commander(__idata char *cmd)
 			if (str_is(arg, "on"))
 				cfg |= CFG_HPDL_TEST_EN;
 			else if (str_is(arg, "off"))
-				cfg &= ~CFG_HPDL_TEST_EN;
+				cfg &= ~(CFG_HPDL_TEST_EN | CFG_HPDL_MANUAL);
 			else
 				goto EARG;
 			if (cfg & CFG_HPDL_TEST_EN) {
@@ -76,6 +76,7 @@ int8_t commander(__idata char *cmd)
 			addr = arg[0];
 			if ((addr < '0') || (addr > '3'))
 				goto EARG;
+			cfg |= CFG_HPDL_MANUAL; /* force manual mode */
 			addr -= '0';
 			arg++;
 			for (i = 0; (addr < 4) && (i < 4); i++) {
@@ -94,6 +95,7 @@ int8_t commander(__idata char *cmd)
 		/* only printable characters are allowed */
 		if (val > 0x5F)
 			goto EARG;
+		cfg |= CFG_HPDL_MANUAL; /* force manual mode */
 		hpdl_write(addr, val);
 		goto EOK;
 	}
@@ -105,6 +107,7 @@ int8_t commander(__idata char *cmd)
 			cfg &= ~CFG_CPM_EN;
 		else
 			goto EARG;
+		goto EOK;
 	}
 
 	return CLI_ENOTSUP;
