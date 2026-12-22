@@ -189,7 +189,7 @@ void hpdl_write(uint8_t addr, uint8_t data)
 	HPDL_D5 = (data >> 5) & 0x01;
 	HPDL_D6 = (data >> 6) & 0x01;
 
-	/* HPDL_WR flip ~260ns, no extra delay needed */
+	/* HPDL_WR flip ~240ns, no extra delay needed */
 	HPDL_WR = 0;
 	HPDL_WR = 1;
 

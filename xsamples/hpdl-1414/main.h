@@ -5,7 +5,10 @@
 #include <pinterrupt.h>
 
 #ifdef MARK_PIN
-/** set pin to high and back to trace a time marker on oscilloscope */
+/*
+ * Set pin to high and back to trace a time marker on oscilloscope
+ * Pin flop time is ~240ns
+ */
 #define MARK do{MARK_PIN=1;MARK_PIN=0;}while(0)
 #define MARK_ON do{MARK_PIN=1;}while(0)
 #define MARK_OFF do{MARK_PIN=0;}while(0)
