@@ -38,6 +38,7 @@ extern uint8_t cfg; /** configuration bits */
 
 #define CFG_CPM_EN 		 0x01 /** enable UART CPM output */
 #define CFG_HPDL_TEST_EN 0x02 /** enable HPDL-1414 display test */
+#define CFG_HPDL_MANUAL  0x04 /** HPDL-1414 is in manual mode */
 
 extern uint8_t tick; /** tick counter, incremented every 250 msec */
 # define timer_reset() do{tick=0;}while(0) /** reset tick counter */
