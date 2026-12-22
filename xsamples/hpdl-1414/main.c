@@ -65,7 +65,7 @@ uint8_t  cps[60]; /* counts per second, updated every second */
 uint16_t cpm; /* counts per minute, updated every second */
 
 /* configuration bits, CPM output enabled by default */
-uint8_t  cfg = CFG_CPM_EN;
+uint8_t  cfg;
 
 void main(void)
 {
@@ -78,8 +78,12 @@ void main(void)
 	sfr_page(1);
 	/* set P1.0 (MARK) high speed skew rate, falling edge faster ~2 nsec */
 	P1SR |= SET_BIT7;
-	P3S |= SET_BIT0;
+	/* P3.0 (PULSE) is input TTL mode, disable Schmitt trigger */
+	P3S &= ~SET_BIT0;
 	sfr_page(0);
+
+	P30_Input_Mode; /* set P3.0 (PULSE) high-impedance input-only mode */
+
 
 	uart_init(UART_BR_38400, true);
 
@@ -102,7 +106,8 @@ void main(void)
 	delay(500);
 
 	cli_init(commander);
-	cli_exec("hpdl @0   0");
+	cli_exec("hpdl @0   0"); /* will set manual mode */
+	cfg = CFG_CPM_EN; /* reset to CPM output by default */
 	event_flush(); /* clear any events */
 	tick = 0;
 	isec = 0;
@@ -151,8 +156,9 @@ void timer(void)
 		uart_putc('\n');
 	}
 
-	if (cfg & CFG_HPDL_TEST_EN) {
-		hpdl_test();
+	if (cfg & (CFG_HPDL_TEST_EN | CFG_HPDL_MANUAL)) {
+		if (cfg & CFG_HPDL_TEST_EN)
+			hpdl_test();
 		return;
 	}
 
