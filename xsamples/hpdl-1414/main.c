@@ -7,7 +7,7 @@
 #include "main.h"
 
 /*
- *                N76E0003 dev board pinout:
+ *             N76E003 small dev board pinout:
  *						 V D C R G
  *						 D A L S N
  *						 D T K T D

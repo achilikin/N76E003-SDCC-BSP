@@ -40,6 +40,7 @@ In this example magic number 236 provides period of 249.52ms:
 
 # Wiring diagram:
 ```
+             N76E003 small dev board pinout:
                         V D C R G
                         D A L S N
                         D T K T D
@@ -61,6 +62,7 @@ In this example magic number 236 provides period of 249.52ms:
                          X X D N
                          0 0 D D
 
+                    HPDL-1414 pinout:
                  +---------------------+
            D5 ---| 1       +-+       12|--- D6
            D4 ---| 2       |3|       11|--- D3
