@@ -7,7 +7,7 @@
 
 #include "main.h"
 
-#define APP_VERSION "2105.01"
+#define APP_VERSION "2612.01"
 
 /* list of supported commands */
 const __code char cmd_list[] =
@@ -185,19 +185,21 @@ EOK:
 
 int8_t hpdl_write(uint8_t addr, uint8_t data)
 {
+	/* By default, MCP23017 is in sequential mode IOCON.BANK0 = 0 */
 	if (i2c_start(I2C_MCP23017 | I2C_WRITE) == I2C_EOK) {
-		i2c_write(MCPB0_GPIOA);
-		i2c_write(data);		/* write data bus first */
-		i2c_write(0xFC | addr); /* write address */
+		i2c_write(MCPB0_GPIOA); /* Select GPIOA register */
+		i2c_write(data);		/* write HPDL data to port A */
+		addr |= HPDL_WR_MASK;   /* set WR signal high */
+		i2c_write(addr); /* write HPDL address to port B */
 		i2c_stop();
 		/* now toggle WR bit */
 		i2c_start(I2C_MCP23017 | I2C_WRITE);
 		i2c_write(MCPB0_GPIOB);
-		i2c_write(0xF8 | addr); /* write address */
+		i2c_write(addr & ~HPDL_WR0); /* clear WR signal, and keep address */
 		i2c_stop();
 		i2c_start(I2C_MCP23017 | I2C_WRITE);
 		i2c_write(MCPB0_GPIOB);
-		i2c_write(0xFC | addr); /* write address */
+		i2c_write(addr); /* restore WR signal, and keep address */
 		i2c_stop();
 		return 0;
 	}

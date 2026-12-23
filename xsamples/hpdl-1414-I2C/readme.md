@@ -47,6 +47,7 @@ There are a few different Nuvoton N76E003 development boards available online. T
 | A1   | PB1 |
 | WR   | PB2 |
 
+Note that only one HPDL-1414 module is used in this example. Extra modules can be added with /WR signals connected to spare MCP23017 PB3-PB6 pins.
 
 # Supported commands:
 ```
@@ -105,10 +106,10 @@ Note: left-to-right addressing is used in this example, so the leftmost position
    Name              Start    End  Size   Max Spare
    ---------------- ------ ------ ----- ----- -----------
    REG BANKS        0x0000 0x000F     2     4     2
-   IDATA            0x0000 0x0054    85   256   171
+   IDATA            0x0000 0x0052    83   256   173
    OVERLAYS                           2
-   STACK            0x0055 0x00FF   171   248   171
+   STACK            0x0053 0x00FF   173   248   173
    EXTERNAL RAM     0x0001 0x00c8   200   768   568 74.0% free
-   ROM/EPROM/FLASH  0x0000 0x1162  4451 18432 13981 75.9% free
+   ROM/EPROM/FLASH  0x0000 0x11ba  4539 18432 13893 75.4% free
 ```
 
