@@ -47,14 +47,16 @@ static void ht1621_write_lsb(uint8_t data, uint8_t len)
 
 /**
  * Write command mode DATA pin sequence:
- *   1 0 0 C7 C6 C5 C4 C3 C2 C1 C0 X
+ *   S 0 0 | C7 C6 C5 C4 C3 C2 C1 C0 | X
  */
 void ht1621_write_cmd(uint8_t cmd)
 {
-	ht1621_select();
-	/* command is pushed MSB first */
+	ht1621_select(); /* select and write start bit */
+	/* write command mode 0b00 */
 	ht1621_write_msb(HT1621_WRCMD, 2);
+	/* command is pushed MSB first */
 	ht1621_write_msb(cmd, 8);
+	/* write don't care bit */
 	ht1621_write_msb(0, 1);
 	ht1621_unselect();
 }
@@ -80,16 +82,18 @@ void ht1621_init(uint8_t bias_com_cfg)
 /**
  * Write single segment data
  * @param seg 4bit segment index
- * @param data to be written to this segment (LSB first)
+ * @param data 4bit value to be written to this segment (LSB first)
  * DATA pin write sequence:
  *   Mode  | Seg address (SA)  | Data at [SA]
- *   1 0 1 | A5 A4 A3 A2 A1 A0 | D0 D1 D2 D3
+ *   S 0 1 | A5 A4 A3 A2 A1 A0 | D0 D1 D2 D3
  */
 void ht1621_write_seg(uint8_t seg, uint8_t data)
 {
 	uint8_t addr = seg & 0x3F;
+	/* addr will look like 0 1 | A5 A4 A3 A2 A1 A0 */
 	addr |= HT1621_WRDATA;
-	ht1621_select();
+
+	ht1621_select(); /* select and write start bit */
 	/* address is shifted MSB first */
 	ht1621_write_msb(addr, 8);
 	/* data is shifted LSB first */
@@ -98,9 +102,11 @@ void ht1621_write_seg(uint8_t seg, uint8_t data)
 }
 
 /**
- * Write successive segments data mode DATA pin sequence:
+ * Write successive segments data mode DATA pin sequence
+ * @param seg 4bit segment index
+ * @param data 8bit value to be written to this segment (LSB first)
  *   Mode  | Seg address (SA)  | Data at [SA]| Data at [SA+1]
- *   1 0 1 | A5 A4 A3 A2 A1 A0 | D0 D1 D2 D3 | D0 D1 D2 D3
+ *   S 0 1 | A5 A4 A3 A2 A1 A0 | D0 D1 D2 D3 | D0 D1 D2 D3
  */
 void ht1621_write_data(uint8_t seg, uint8_t data)
 {

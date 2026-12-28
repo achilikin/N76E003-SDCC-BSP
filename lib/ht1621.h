@@ -2,7 +2,33 @@
   The MIT License (MIT)
 
   Nuvoton N76E003 driver for Holtek HT1621 RAM Mapping 32x4 LCD Controller
-  For the latest datasheet see https://www.holtek.com/productdetail/-/vg/ht1621
+  For the latest datasheet see https://www.holtek.com/page/vg/HT1621G
+
+  Communication with HT1621 is done by bit-banging the DATA pin using simple 12bits transactions.
+  Each simple 12bits transaction starts with a start bit,
+  followed by a two-bit mode, then the command or data itself.
+
+  Command format:
+    S 0 0 | C7 C6 C5 C4 C3 C2 C1 C0 | X
+  Where:
+    S is the start bit 1
+    '0 0' is the Command mode
+    'C7..C0' is the command
+    X is a don't care (stop) bit to alighn the transaction to 12 bits
+
+  Data format:
+    S 0 1 | A5 A4 A3 A2 A1 A0 | D0 D1 D2 D3
+  Where:
+    S is the start bit 1
+    '0 1' is the Data mode
+    'A5..A0' is the segment address
+    'D0..D3' is the data to be written at segment address
+
+  Limitations of the driver:
+ 	- Muti-Command mode not implemented in this driver.
+  	- Successive address writing for Data mode is limited to two addresses.
+	- The HT1621 has a built-in WDT, but it is not used in this driver.
+	  The WDT can be used to reset the HT1621 in case of a communication failure.
 */
 #ifndef N76E003_HT1621_H
 #define N76E003_HT1621_H
