@@ -76,7 +76,7 @@ Repository structure:
 * PS/2 Mini Keyboard UK Layout
 * [HT16K33](https://www.holtek.com/documents/10179/116711/HT16K33v120.pdf) based quad alphanumeric display
 
-[hpdl-1414](./xsamples/hpdl-1414/readme.md) HPDL-1414 Alphanumeric display direcly attached to Nuvoton I/O
+[hpdl-1414-cpm](./xsamples/hpdl-1414-cpm/readme.md) HPDL-1414 Alphanumeric display directly attached to Nuvoton I/O to show Count Per Minute.
 [hpdl-1414-I2C](./xsamples/hpdl-1414-I2C/readme.md) HPDL-1414 Alphanumeric display controlled using MCP23017 I2C 16-Bit I/O Expander
 [xy-lpwm-fw](./xsamples/xy-lpwm-fw/readme.md) and [xy-lpwm-lcd](./xsamples/xy-lpwm-lcd/readme.md) examples use popular XY-LPWM single channel PWM generator as a development board for N76E003.
 
