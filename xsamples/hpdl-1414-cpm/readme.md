@@ -106,6 +106,9 @@ Note: left-to-right addressing is used in this example, so the leftmost position
 Calling ``hpdl`` commands to set values on the HPDL will turn manual mode. To switch back to displaying CPM use ``hpdl test off``.
 
 # Used code and data
+
+SDCC 4.5.0
+
 ```
    Name              Start    End  Size   Max Spare
    ---------------- ------ ------ ----- ----- -----------
