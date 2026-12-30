@@ -87,7 +87,7 @@ void main(void)
 	cfg_load();
 	pwm_init_timer();
 	pwm_channel_init(PWM_CHANNEL, cfg.duty); /* activate channel and set default duty value */
-	pwm_set_freq(25, PWM_RANGE_100KHZ); /* will apply deafault duty value */
+	pwm_set_freq(25, PWM_RANGE_100KHZ); /* will apply default duty value */
 	pwm_channel_enable(PWM_CHANNEL, cfg.lcd_on);
 	pwm_start();
 
