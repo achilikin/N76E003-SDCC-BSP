@@ -11,18 +11,12 @@
 #define HT1621_WRCMD  0x00
 #define HT1621_WRDATA 0x40
 
-/* select and write start bit */
-#define ht1621_select() \
-	ht1621_set_cs(0); \
-	ht1621_set_wr(0); \
-	ht1621_set_data(1); \
-	ht1621_set_wr(1)
-
-/* unselect and restore data to 1 */
-#define ht1621_unselect() ht1621_set_cs(1); ht1621_set_data(1)
-
-/** generic write of 'len' MSB of the 'data' */
-static void ht1621_write_msb(uint8_t data, uint8_t len)
+/**
+ * @brief generic write of 'len' bits of 'data', MSB first
+ * @param data the data to be written
+ * @param len the number of bits to write, MSB first
+  */
+void ht1621_write_msb(uint8_t data, uint8_t len)
 {
 	while (len) {
 		ht1621_set_wr(0);
@@ -33,8 +27,12 @@ static void ht1621_write_msb(uint8_t data, uint8_t len)
 	}
 }
 
-/** generic write of 'len' LSB of the 'data' */
-static void ht1621_write_lsb(uint8_t data, uint8_t len)
+/**
+ * @brief generic write of 'len' bits of 'data', LSB first
+ * @param data the data to be written
+ * @param len the number of bits to write, LSB first
+ */
+void ht1621_write_lsb(uint8_t data, uint8_t len)
 {
 	while (len) {
 		ht1621_set_wr(0);
@@ -48,6 +46,7 @@ static void ht1621_write_lsb(uint8_t data, uint8_t len)
 /**
  * Write command mode DATA pin sequence:
  *   S 0 0 | C7 C6 C5 C4 C3 C2 C1 C0 | X
+ * @param cmd 8bit command to be written
  */
 void ht1621_write_cmd(uint8_t cmd)
 {
@@ -59,24 +58,6 @@ void ht1621_write_cmd(uint8_t cmd)
 	/* write don't care bit */
 	ht1621_write_msb(0, 1);
 	ht1621_unselect();
-}
-
-void ht1621_init(uint8_t bias_com_cfg)
-{
-	HT_CS_PIN_INIT();
-	HT_WR_PIN_INIT();
-	HT_DATA_PIN_INIT();
-
-	ht1621_set_cs(1);
-	ht1621_set_wr(1);
-	ht1621_set_data(1);
-	ht1621_write_cmd(bias_com_cfg);
-	ht1621_write_cmd(HT1621_RC_256K);
-	ht1621_write_cmd(HT1621_SYS_DIS);
-	ht1621_write_cmd(HT1621_WDT_DIS);
-	ht1621_write_cmd(HT1621_TONE_OFF);
-	ht1621_write_cmd(HT1621_SYS_EN);
-	ht1621_write_cmd(HT1621_LCD_ON);
 }
 
 /**
@@ -118,4 +99,28 @@ void ht1621_write_data(uint8_t seg, uint8_t data)
 	/* data is shifted LSB first */
 	ht1621_write_lsb(data, 8);
 	ht1621_unselect();
+}
+
+/**
+ * @brief Initialize HT1621 LCD controller
+ * @param bias_com_cfg combination of bias and commons configuration,
+ * 	for example, HT1621_BIAS_3 | HT1621_COM_4
+ */
+
+void ht1621_init(uint8_t bias_com_cfg)
+{
+	HT_CS_PIN_INIT();
+	HT_WR_PIN_INIT();
+	HT_DATA_PIN_INIT();
+
+	ht1621_set_cs(1);
+	ht1621_set_wr(1);
+	ht1621_set_data(1);
+	ht1621_write_cmd(bias_com_cfg);
+	ht1621_write_cmd(HT1621_RC_256K);
+	ht1621_write_cmd(HT1621_SYS_DIS);
+	ht1621_write_cmd(HT1621_WDT_DIS);
+	ht1621_write_cmd(HT1621_TONE_OFF);
+	ht1621_write_cmd(HT1621_SYS_EN);
+	ht1621_write_cmd(HT1621_LCD_ON);
 }

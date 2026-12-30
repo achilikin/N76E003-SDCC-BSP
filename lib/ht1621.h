@@ -26,9 +26,10 @@
 
   Limitations of the driver:
  	- Muti-Command mode not implemented in this driver.
-  	- Successive address writing for Data mode is limited to two addresses.
-	- The HT1621 has a built-in WDT, but it is not used in this driver.
-	  The WDT can be used to reset the HT1621 in case of a communication failure.
+	- Successive address writing for Data mode is limited to two addresses. If
+	  more complex writing is needed, it can be implemented by the user using
+	  ht1621_write_msb() or ht1621_write_lsb() functions.
+	- The driver does not implement reading from HT1621, only writing is supported.
 */
 #ifndef N76E003_HT1621_H
 #define N76E003_HT1621_H
@@ -40,6 +41,7 @@
 extern "C" {
 #endif
 
+/* Default pin definitions for LCD display used for XY-LPWM boards */
 #ifndef HT_CS_PIN
 #define HT_CS_PIN P10
 #define HT_CS_PIN_INIT() P10_PushPull_Mode
@@ -58,6 +60,16 @@ extern "C" {
 #define ht1621_set_cs(val) do{HT_CS_PIN=val;nop();nop();}while(0)
 #define ht1621_set_wr(val) do{HT_WR_PIN=val;nop();nop();}while(0)
 #define ht1621_set_data(val) do{HT_DATA_PIN=val;nop();nop();}while(0)
+
+/* select and write start bit */
+#define ht1621_select() \
+	ht1621_set_cs(0); \
+	ht1621_set_wr(0); \
+	ht1621_set_data(1); \
+	ht1621_set_wr(1)
+
+/* unselect and restore data signal to 1 */
+#define ht1621_unselect() ht1621_set_cs(1); ht1621_set_data(1)
 
 /* HT1621 commands */
 #define HT1621_SYS_DIS   0x00	/** Turn off both system oscillator and LCD bias generator (POR) */
@@ -105,9 +117,15 @@ extern "C" {
 
 /**
  * screen initialization
- * bias_com_cfg, for example, HT1621_BIAS_2 | HT1621_COM_4
+ * bias_com_cfg, for example, HT1621_BIAS_3 | HT1621_COM_4
  */
 void ht1621_init(uint8_t bias_com_cfg);
+
+/** generic write of 'len' bits of 'data', MSB first */
+void ht1621_write_msb(uint8_t data, uint8_t len);
+
+/** generic write of 'len' bits of 'data', LSB first */
+void ht1621_write_lsb(uint8_t data, uint8_t len);
 
 /** write HT1621 command */
 void ht1621_write_cmd(uint8_t cmd);
