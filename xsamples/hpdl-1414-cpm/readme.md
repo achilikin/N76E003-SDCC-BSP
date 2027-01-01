@@ -18,6 +18,8 @@ Small Nuvoton N76E003 development board is used for the test app:
 
 This example counts pulses on P3.0 (triggered by the falling edge) and dispays counts per minute on the single HPDL display directly connected to Nuvoton I/O.
 
+<img src="./img/hpdl1414.jpg" width="600px"/>
+
 To count pulses pin interrupt is used.
 
 Example uses single HPDL-1414 module, so has some limitations:

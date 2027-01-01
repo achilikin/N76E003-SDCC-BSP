@@ -8,5 +8,6 @@
 * [hpdl-1414-cpm](./hpdl-1414-cpm/readme.md): HPDL-1414 Alphanumeric display directly connected to Nuvoton board. Uses pin interrupt to count pulses per minute and display CPM on HPDL
 * [hpdl-1414-I2C](./hpdl-1414-I2C/readme.md): HPDL-1414 Alphanumeric display controlled using MCP23017 I2C 16-Bit I/O Expander
 * [pwm-low-power](./pwm-low-power/readme.md): PWM driven LED, going to power down mode when LED is OFF
+* [ht1621-lcd-cpm](./ht1621-lcd-cpm/readme.md): HT1621 controlled 6-digit LCD display example
 * [xy-lpwm-fw](./xy-lpwm-fw/readme.md): alternative firmware for XY-LPWM and clones
 * [xy-lpwm-lcd]((./xy-lpwm-lcd/readme.md)): XY-LPWM LCD screen controlled by commands over serial port

@@ -52,6 +52,7 @@ Repository structure:
 │   ├── bsp-test: testing environment for bsp/lib
 │   ├── hpdl-1414-cpm: HPDL-1414 Alphanumeric display example directly attached to N76E003 board
 │   ├── hpdl-1414-I2C: HPDL-1414 Alphanumeric display example using MCP23017 I/O expander
+│   ├── ht1621-lcd-cpm: HT1621 controlled 6-digit LCD display example
 │   ├── pwm-low-power: PWM to drive LED depending on Li-ion battery voltage,
 │   │                  power-down mode example
 │   ├── xy-lpwm-fw: alternative firmware for XY-LPWM and clones
@@ -224,7 +225,24 @@ Three channel board (not tested used for BSP):
 <img src="./img/xy-lpwm3.jpg" width="400px"/>
 
 
+
+# Additional components used for different examples
+
+## XY-LPWM boards display
+
+<img src="./xsamples/xy-lpwm-lcd/img/fill.png" width="400px"/>
+
+## HT1621 controlled 6-digit LCD display
+
+<img src="./xsamples/ht1621-lcd-cpm/img/lcd_front.jpg" width="400px"/>
+
+## HPDK 1414 4-digit LED display
+
+<img src="./xsamples/hpdl-1414-cpm/img/hpdl1414.jpg" width="400px"/>
+
+
 # Reference
+
 Nuvoton N76E003 official site https://www.nuvoton.com/products/microcontrollers/8bit-8051-mcus/low-pin-count-8051-series/n76e003/
 
 NuMicro software development tools https://github.com/OpenNuvoton/Nuvoton_Tools
