@@ -133,8 +133,8 @@ void ht1621_write_cmd(uint8_t cmd);
 /** address of the segment to write 4 LSB of data */
 void ht1621_write_seg(uint8_t seg, uint8_t data);
 
-/** address of the starting segment and 8 bits of data */
-void ht1621_write_data(uint8_t address, uint8_t data);
+/** address of the starting segment and 8 bits of data to be written */
+void ht1621_write_data(uint8_t seg, uint8_t data);
 
 #ifdef __cplusplus
 }
