@@ -236,7 +236,7 @@ Three channel board (not tested used for BSP):
 
 <img src="./xsamples/ht1621-lcd-cpm/img/lcd_front.jpg" width="400px"/>
 
-## HPDK 1414 4-digit LED display
+## HPDL 1414 4-digit LED display
 
 <img src="./xsamples/hpdl-1414-cpm/img/hpdl1414.jpg" width="400px"/>
 
