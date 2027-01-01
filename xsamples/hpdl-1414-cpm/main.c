@@ -72,7 +72,7 @@ void main(void)
 	event_t evt;
 
 	Set_All_GPIO_Quasi_Mode;
-	MARK_PIN = 0;
+	MARK_OFF;
 	HPDL_WR = 1;
 
 	sfr_page(1);

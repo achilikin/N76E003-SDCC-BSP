@@ -29,7 +29,7 @@ int8_t commander(__idata char *cmd)
 		uart_putsc(" bytes)\n");
 
 		uart_putsc("CMD:");
-		__code char *list = cmd_list;
+		const __code char *list = cmd_list;
 		for (;; list++) {
 			uint8_t ch = *list;
 			if (ch == 0)
@@ -80,11 +80,13 @@ int8_t commander(__idata char *cmd)
 			addr -= '0';
 			arg++;
 			for (i = 0; (addr < 4) && (i < 4); i++) {
-				hpdl_write(addr ^ 0x03, arg[i]);
+				if (arg[i])
+					hpdl_write(addr ^ 0x03, arg[i]);
 				addr++;
 			}
 			goto EOK;
 		}
+
 		addr = argtou(arg, &arg);
 		if (addr > 3)
 			goto EARG;

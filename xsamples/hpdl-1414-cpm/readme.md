@@ -16,7 +16,7 @@ Small Nuvoton N76E003 development board is used for the test app:
 
 <img src="../../img/schematics-small-board.svg" width="440px"/>
 
-This example counts pulses on P3.0 (triggered by the falling edge) and dispays counts per minute on the single HPDL display directly conned to Nuvoton I/O.
+This example counts pulses on P3.0 (triggered by the falling edge) and dispays counts per minute on the single HPDL display directly connected to Nuvoton I/O.
 
 To count pulses pin interrupt is used.
 
@@ -80,7 +80,7 @@ Serial port speed must be set to 38400 baud.
 
 ```
 > help
-VER: 2612.01 (4451 bytes)
+VER: 2612.01
 CMD:
     reset
     cpm  on|off
@@ -97,7 +97,7 @@ Output is ON by default.
 ## hpdl
 Note: left-to-right addressing is used in this example, so the leftmost position is 0 and the rightmost is 3.
 
-``hpdl @ACCCC`` will display charater(s) C starting from address A. Fr example, ``hpdl @01234`` will display ``1234``, ``hpdl @3.`` will set right-most character to ``.``, so ``123.`` will be displayed.
+``hpdl @ACCCC`` will display character(s) C starting from address A. For example, ``hpdl @01234`` will display ``1234``, ``hpdl @3.`` will set right-most character to ``.``, so ``123.`` will be displayed.
 
 ``hpdl $addr $char`` displays the given character at the given address. For example, ``hpdl 2 F`` will display ``F`` at address 2.
 
@@ -117,6 +117,6 @@ SDCC 4.5.0
    OVERLAYS                           2
    STACK            0x0092 0x00FF   110   248   110
    EXTERNAL RAM     0x0001 0x00c7   199   768   569 74.1% free
-   ROM/EPROM/FLASH  0x0000 0x104f  4176 18432 14256 77.3% free
+   ROM/EPROM/FLASH  0x0000 0x1058  4185 18432 14247 77.3% free
 ```
 
