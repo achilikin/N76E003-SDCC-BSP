@@ -5,8 +5,8 @@
 - [6-digit LCD](#6-digit-lcd)
 	- [LCD Signal Mapping Description](#lcd-signal-mapping-description)
 	- [Signal Legend](#signal-legend)
-- [Timer event calibration](#timer-event-calibration)
 - [Wiring diagram:](#wiring-diagram)
+- [Timer event calibration](#timer-event-calibration)
 - [Supported commands:](#supported-commands)
 - [Used code and data sizes](#used-code-and-data-sizes)
 
@@ -14,8 +14,6 @@
 Small Nuvoton N76E003 development board is used for the test app:
 
 <img src="../../img/n76e003-small.jpg" width="400px"/>
-
-<img src="../../img/schematics-small-board.svg" width="800px"/>
 
 This example counts pulses on P3.0 (triggered by the falling edge) and dispays counts per minute on the 6-digits LCD display (only 5 digits are used).
 
@@ -31,7 +29,11 @@ Popular 6-digit LCD with 3 decimal points and battery charge indicator:
 
 <img src="./img/lcd_front.jpg" width="800px"/>
 
+Display's dimensions:
+
 <img src="./img/dimensions.svg" width="800px"/>
+
+[LCD frame STL](./img/lcd_frame.stl) file based on the dimensions.
 
 ## LCD Signal Mapping Description
 
@@ -73,20 +75,6 @@ This 16-pin, 6-digit 7-segment LCD uses a **4-common (1/4 duty)** multiplex stru
 * `B2` – Middle charge bar
 * `B1` – Bottom charge bar and battery body icon (both are labeled `B1` in the diagram)
 
-
-# Timer event calibration
-
-Exact value for timer event calibrated using MARK signal:
-```
-if (evt.type == EVT_TICK) {
-    MARK; /* pulse MARK_PIN to measure tick cycle */
-    ...
-
-```
-In this example magic number 236 provides period of 249.52ms:
-
-<img src="./img/tick_calibration.png" width="800px"/>
-
 # Wiring diagram:
 ```
              N76E003 small dev board pinout:
@@ -115,6 +103,19 @@ In this example magic number 236 provides period of 249.52ms:
 To drive LED directly by PWM#3 pin, LED is connected to `LED+` signal using 180 Ohm resistor:
 
 <img src="./img/lcd_back.jpg" width="800px"/>
+
+# Timer event calibration
+
+Exact value for timer event calibrated using MARK signal:
+```
+if (evt.type == EVT_TICK) {
+    MARK; /* pulse MARK_PIN to measure tick cycle */
+    ...
+
+```
+In this example magic number 236 provides period of 249.52ms:
+
+<img src="./img/tick_calibration.png" width="800px"/>
 
 # Supported commands:
 Serial port speed must be set to 38400 baud.
